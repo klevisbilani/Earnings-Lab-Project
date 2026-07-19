@@ -1,0 +1,13 @@
+{
+  "model_version": "methodology-v0.2-retrospective",
+  "primary_actual_return_pct": -7.2629,
+  "direction_correct": true,
+  "inside_q25_q75": true,
+  "inside_q10_q90": true,
+  "absolute_error_of_median_pct": 4.6968,
+  "direction_brier": 0.13501,
+  "direction_log_loss": 0.457975,
+  "magnitude_exceedance_correct": true,
+  "actual_exceeded_options_band": false,
+  "retrospective_warning": "Designed after the NFLX outcome was known. It is not an independent blind forecast and must not be used as evidence of improvement."
+}

@@ -1,0 +1,22 @@
+{
+  "symbol": "NFLX",
+  "earnings_release": "2026-07-16T20:01:00Z",
+  "previous_regular_close": 74.35,
+  "after_hours_reference": 69.02,
+  "next_regular_open": 65.48,
+  "next_regular_low": 65.08,
+  "next_regular_high": 69.49,
+  "next_regular_close": 68.95,
+  "reported_gaap_eps": 0.80,
+  "reported_revenue_billions": 12.56,
+  "sources": [
+    {
+      "name": "Netflix Q2 results and after-hours reaction",
+      "url": "https://apnews.com/article/6a02a255f46c66f9f8ec512d09eaa545"
+    },
+    {
+      "name": "Nasdaq July 17 OHLC",
+      "url": "https://api.nasdaq.com/api/quote/NFLX/historical"
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "experiment": "NFLX Q2 2026 point-in-time earnings forecast",
+  "symbol": "NFLX",
+  "cutoff": "2026-07-16T20:00:00Z",
+  "target": "return from 2026-07-16 regular close to 2026-07-17 regular close",
+  "price": {
+    "as_of": "2026-07-16T20:00:00Z",
+    "close": 74.35,
+    "return_5d_pct": -1.4840,
+    "return_20d_pct": -5.5513,
+    "return_60d_pct": -21.5965,
+    "return_120d_pct": -11.0007,
+    "return_252d_pct": -41.0047,
+    "qqq_return_20d_pct": -3.2773,
+    "qqq_return_60d_pct": 9.1452,
+    "qqq_return_5d_pct": -2.3974,
+    "xlc_return_5d_pct": 1.9365,
+    "xlc_return_20d_pct": 0.2938,
+    "xlc_return_60d_pct": -5.1368,
+    "distance_sma20_pct": 0.0922,
+    "distance_sma50_pct": -8.1425,
+    "distance_sma200_pct": -20.9014,
+    "realized_volatility_20d_annualized_pct": 39.9297,
+    "atr14_pct": 3.2933,
+    "volume_ratio_to_20d": 1.5564
+  },
+  "options": {
+    "as_of": "2026-07-16T19:59:59Z",
+    "implied_absolute_move_pct": 8.7,
+    "observed_source_range_pct": [7.3, 9.4],
+    "historical_exceeded_implied_count": 2,
+    "historical_event_count": 8,
+    "confidence": "medium",
+    "note": "Published pre-event estimates differed by timestamp and methodology; 8.7% is the day-of central estimate used by this spike."
+  },
+  "analyst_consensus": {
+    "as_of": "2026-07-16T19:59:59Z",
+    "gaap_eps": 0.79,
+    "revenue_billions": 12.58,
+    "company_prior_revenue_guidance_billions": 12.574
+  },
+  "prediction_market": {
+    "as_of": "2026-07-16T20:00:00Z",
+    "platform": "Polymarket",
+    "question": "Will Netflix (NFLX) beat quarterly earnings?",
+    "strike_gaap_eps": 0.79,
+    "yes_probability": 0.595,
+    "total_market_volume_usd": 2534.11,
+    "confidence": "low",
+    "directional_stock_signal": false,
+    "note": "This estimates the chance of GAAP EPS exceeding $0.79, not the chance of NFLX shares rising."
+  },
+  "prior_earnings_reactions": {
+    "as_of": "2026-07-16T19:59:59Z",
+    "most_recent_pct": -2.1,
+    "second_most_recent_pct": -4.5,
+    "note": "Both preceding reported one-session earnings reactions were negative."
+  },
+  "data_quality": {
+    "price": 0.95,
+    "options": 0.65,
+    "analyst_consensus": 0.75,
+    "prediction_market": 0.30,
+    "prior_earnings_reactions": 0.50
+  },
+  "sources": [
+    {
+      "name": "Nasdaq historical prices",
+      "url": "https://api.nasdaq.com/api/quote/NFLX/historical",
+      "use": "NFLX, QQQ and XLC cutoff-safe momentum calculations"
+    },
+    {
+      "name": "Polymarket Gamma and CLOB APIs",
+      "url": "https://docs.polymarket.com/market-data/overview",
+      "use": "contract definition, volume and probability history"
+    },
+    {
+      "name": "Bloomberg options data reported July 9",
+      "url": "https://www.investing.com/news/stock-market-news/netflix-options-signal-73-move-on-july-16-earnings-report-93CH-4784479",
+      "use": "pre-event options-implied move cross-check"
+    },
+    {
+      "name": "Optionslam earnings straddle history",
+      "url": "https://www.optionslam.com/earnings/weekly/NFLX",
+      "use": "day-of ATM straddle cross-check"
+    },
+    {
+      "name": "Netflix earnings preview",
+      "url": "https://www.investing.com/analysis/netflix-earnings-preview-5-things-investors-need-to-watch-200684070",
+      "use": "pre-event analyst EPS and revenue consensus"
+    }
+  ]
+}

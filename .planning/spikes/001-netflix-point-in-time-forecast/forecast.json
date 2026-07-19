@@ -1,0 +1,38 @@
+{
+  "experiment": "NFLX Q2 2026 point-in-time earnings forecast",
+  "cutoff": "2026-07-16T20:00:00Z",
+  "target": "return from 2026-07-16 regular close to 2026-07-17 regular close",
+  "model_version": "heuristic-v0.1-fixed",
+  "expected_return_pct": -1.5,
+  "probability_down": 0.568444,
+  "probability_up": 0.431556,
+  "options_implied_absolute_move_pct": 8.7,
+  "central_68pct_interval_pct": [
+    -10.2,
+    7.2
+  ],
+  "probability_inside_options_band": 0.675532,
+  "scenario_probabilities": {
+    "down_more_than_implied": 0.203952,
+    "down_3_to_implied": 0.227604,
+    "between_minus3_and_zero": 0.136888,
+    "between_zero_and_plus3": 0.129062,
+    "up_3_to_implied": 0.181978,
+    "up_more_than_implied": 0.120515
+  },
+  "direction_call": "DOWN",
+  "confidence": "low",
+  "contributions_to_expected_return_pct": {
+    "relative_momentum": -1.25,
+    "trend_structure": -0.75,
+    "short_term_stabilization": 0.5,
+    "eps_beat_market": 0.25,
+    "recent_earnings_reaction": -0.25
+  },
+  "limitations": [
+    "The coefficients are declared heuristics and have not been trained or calibrated.",
+    "The options input is triangulated from published pre-event estimates rather than a licensed OPRA snapshot.",
+    "The Polymarket contract predicts an EPS beat, not stock direction, and had low volume.",
+    "One earnings event can validate data separation, not predictive power."
+  ]
+}

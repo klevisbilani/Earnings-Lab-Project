@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NFLX Earnings Methodology Lab</title>
+  <style>
+    :root { color-scheme:dark; --bg:#090b10; --panel:#131720; --panel2:#181d28; --line:#293141; --muted:#98a2b3; --red:#ff7373; --green:#55d187; --blue:#75a7ff; --amber:#f2c768; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:radial-gradient(circle at 75% 0,#151c2c 0,transparent 34%),var(--bg); color:#eef2f7; font:15px/1.5 ui-sans-serif,system-ui,-apple-system,sans-serif; }
+    main { max-width:1120px; margin:0 auto; padding:38px 20px 72px; }
+    h1 { font-size:36px; margin:5px 0 7px; letter-spacing:-.04em; }
+    h2 { font-size:18px; margin:0 0 15px; } h3 { font-size:15px; margin:0 0 10px; }
+    p { color:#c2c9d3; } .eyebrow { color:var(--blue); text-transform:uppercase; letter-spacing:.12em; font-size:12px; font-weight:750; }
+    .banner { margin:24px 0; border:1px solid #67572f; background:#211d14; border-radius:12px; padding:14px 17px; color:#ead9a8; }
+    .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:20px 0; }
+    .two { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px; }
+    .card { background:linear-gradient(180deg,var(--panel2),var(--panel)); border:1px solid var(--line); border-radius:14px; padding:20px; }
+    .metric { font-size:30px; font-weight:780; letter-spacing:-.04em; } .smallmetric { font-size:22px; font-weight:750; }
+    .label,.note { color:var(--muted); font-size:13px; } .down { color:var(--red); } .up { color:var(--green); } .amber { color:var(--amber); }
+    .bar { height:14px; border-radius:8px; overflow:hidden; display:flex; background:#202633; margin:12px 0 7px; }
+    .bar span:first-child { background:var(--red); } .bar span:last-child { background:var(--green); }
+    .quantiles { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; margin-top:12px; }
+    .quantiles div { background:#0f131b; border:1px solid var(--line); border-radius:9px; padding:10px; text-align:center; }
+    table { width:100%; border-collapse:collapse; } td,th { border-bottom:1px solid var(--line); padding:10px 7px; text-align:left; } th { color:var(--muted); font-weight:600; }
+    button { background:#eef2f7; color:#11151d; border:0; padding:12px 18px; border-radius:10px; font-weight:780; cursor:pointer; }
+    button:disabled { opacity:.6; cursor:default; } #outcome { display:none; margin-top:18px; }
+    .warning { border-left:3px solid var(--amber); padding-left:13px; color:#d8c993; }
+    .pill { display:inline-block; padding:3px 8px; border:1px solid var(--line); border-radius:99px; color:var(--muted); font-size:12px; }
+    @media(max-width:760px){ .grid,.two { grid-template-columns:1fr; } .quantiles { grid-template-columns:repeat(2,1fr); } }
+  </style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">Point-in-time research · cutoff July 16, 2026 at 4:00 p.m. ET</div>
+  <h1>NFLX earnings methodology lab</h1>
+  <p>Direction, magnitude, fundamental expectations, and post-release path are treated as different questions.</p>
+  <div class="banner"><strong>Retrospective methodology test.</strong> v0.2 was designed after the NFLX outcome was known. It can demonstrate cleaner logic, but its better score cannot prove predictive improvement.</div>
+
+  <section class="grid" id="summary"></section>
+
+  <section class="card">
+    <h2>Direction model</h2>
+    <div class="bar" id="directionBar"></div><div id="directionText"></div>
+    <p class="note">90% continuous momentum/trend model · 10% Beta-smoothed recent earnings reactions</p>
+  </section>
+
+  <section class="two">
+    <div class="card">
+      <h2>Magnitude distribution</h2>
+      <div class="label">Forecast return quantiles</div><div class="quantiles" id="quantiles"></div>
+      <p class="note">Piecewise scenarios—no normal-distribution assumption.</p>
+    </div>
+    <div class="card">
+      <h2>Separate signals</h2>
+      <div class="label">Prediction market: GAAP EPS above $0.79</div>
+      <div class="smallmetric" id="epsBeat"></div>
+      <p class="note">Excluded from share-price direction because the contract resolves on EPS, not whether NFLX stock rises.</p>
+      <div class="label">After-hours → open → close path</div>
+      <div class="smallmetric amber">Not issued</div>
+      <p class="note">The cutoff-safe sample lacks historical intraday earnings paths. Missing evidence is not replaced with a guess.</p>
+    </div>
+  </section>
+
+  <section class="two">
+    <div class="card"><h2>Scenario probabilities</h2><table><thead><tr><th>Scenario</th><th>Probability</th></tr></thead><tbody id="scenarios"></tbody></table></div>
+    <div class="card"><h2>Continuous bearish features</h2><table><thead><tr><th>Feature</th><th>Strength</th><th>Weight</th></tr></thead><tbody id="features"></tbody></table><p class="warning">Confidence remains low: the coefficients have not been trained or calibrated on a large historical sample.</p></div>
+  </section>
+
+  <div style="margin-top:22px"><button id="reveal">Reveal held-out outcome and compare</button></div>
+  <section class="card" id="outcome"></section>
+</main>
+<script>
+const scenarioLabels={down_more_than_implied:'Down beyond implied move',down_3_to_implied:'Down 3% to implied move',between_minus3_and_zero:'Down 0–3%',between_zero_and_plus3:'Up 0–3%',up_3_to_implied:'Up 3% to implied move',up_more_than_implied:'Up beyond implied move'};
+const featureLabels={"20d_sector_underperformance":'20-day vs communication sector',"60d_market_underperformance":'60-day vs Nasdaq 100',distance_below_sma50:'Below 50-day average',distance_below_sma200:'Below 200-day average',"5d_market_underperformance":'5-day vs Nasdaq 100'};
+const pct=v=>`${v>=0?'+':''}${Number(v).toFixed(2)}%`;
+Promise.all([
+  fetch('forecast_v02.json').then(r=>r.json()), fetch('score_v02.json').then(r=>r.json()),
+  fetch('forecast.json').then(r=>r.json()), fetch('score.json').then(r=>r.json())
+]).then(([f,s,v1,s1])=>{
+  summary.innerHTML=`<div class="card"><div class="label">v0.2 direction</div><div class="metric down">${f.direction.call}</div><div class="label">Low, untrained confidence</div></div><div class="card"><div class="label">Probability down</div><div class="metric">${(f.direction.probability_down*100).toFixed(1)}%</div><div class="label">Up ${(f.direction.probability_up*100).toFixed(1)}%</div></div><div class="card"><div class="label">Inside ±${f.magnitude.options_implied_absolute_move_pct}%</div><div class="metric">${(f.magnitude.probability_inside_implied_band*100).toFixed(0)}%</div><div class="label">Exceeds band ${(f.magnitude.probability_exceeding_implied_band*100).toFixed(0)}%</div></div>`;
+  directionBar.innerHTML=`<span style="width:${f.direction.probability_down*100}%"></span><span style="width:${f.direction.probability_up*100}%"></span>`;
+  directionText.textContent=`Down ${(f.direction.probability_down*100).toFixed(1)}% · Up ${(f.direction.probability_up*100).toFixed(1)}%`;
+  quantiles.innerHTML=Object.entries(f.magnitude.quantiles_pct).map(([k,v])=>`<div><div class="label">${k.toUpperCase()}</div><strong class="${v<0?'down':'up'}">${pct(v)}</strong></div>`).join('');
+  epsBeat.textContent=`${(f.fundamental_expectations.probability_gaap_eps_beats_0_79*100).toFixed(1)}% YES`;
+  scenarios.innerHTML=Object.entries(f.magnitude.scenario_probabilities).map(([k,v])=>`<tr><td>${scenarioLabels[k]}</td><td>${(v*100).toFixed(1)}%</td></tr>`).join('');
+  features.innerHTML=Object.entries(f.direction.continuous_features).map(([k,v])=>`<tr><td>${featureLabels[k]}</td><td>${(v*100).toFixed(0)}%</td><td>${(f.direction.feature_weights[k]*100).toFixed(0)}%</td></tr>`).join('');
+  reveal.onclick=()=>{ outcome.style.display='block'; outcome.innerHTML=`<h2>Held-out result</h2><div class="grid"><div><div class="label">Actual next-close return</div><div class="metric down">${pct(s.primary_actual_return_pct)}</div></div><div><div class="label">v0.2 direction</div><div class="metric up">${s.direction_correct?'Correct':'Incorrect'}</div><div class="label">Actual inside Q25–Q75: ${s.inside_q25_q75?'Yes':'No'}</div></div><div><div class="label">Actual event path</div><div class="smallmetric">AH −7.17% → open −11.93% → close −7.26%</div></div></div><h3>v0.1 vs v0.2</h3><table><thead><tr><th>Measure</th><th>Blind v0.1</th><th>Retrospective v0.2</th></tr></thead><tbody><tr><td>Probability down</td><td>${(v1.probability_down*100).toFixed(1)}%</td><td>${(f.direction.probability_down*100).toFixed(1)}%</td></tr><tr><td>Central estimate</td><td>${pct(v1.expected_return_pct)}</td><td>${pct(f.magnitude.quantiles_pct.q50)} median</td></tr><tr><td>Absolute error</td><td>${s1.absolute_error_of_point_forecast_pct.toFixed(2)} pp</td><td>${s.absolute_error_of_median_pct.toFixed(2)} pp</td></tr><tr><td>Direction Brier score</td><td>${s1.brier_score.toFixed(3)}</td><td>${s.direction_brier.toFixed(3)}</td></tr></tbody></table><p class="warning">Do not interpret v0.2's lower error as evidence of an edge. Its architecture was chosen after seeing this event. The next valid test must freeze v0.2 before another earnings result.</p>`; reveal.disabled=true; };
+}).catch(error=>{ document.querySelector('main').insertAdjacentHTML('beforeend',`<p class="down">Could not load experiment files: ${error.message}</p>`); });
+</script>
+</body>
+</html>

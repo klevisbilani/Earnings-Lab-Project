@@ -1,0 +1,14 @@
+{
+  "primary_actual_return_pct": -7.2629,
+  "secondary_after_hours_return_pct": -7.1688,
+  "secondary_next_open_return_pct": -11.9301,
+  "direction_correct": true,
+  "inside_forecast_68pct_interval": true,
+  "absolute_error_of_point_forecast_pct": 5.7629,
+  "brier_score": 0.186241,
+  "log_loss": 0.564852,
+  "baseline_50_50_brier": 0.25,
+  "baseline_50_50_log_loss": 0.693147,
+  "eps_contract_correct": true,
+  "interpretation": "Direction and central range passed for the next-close target; the point forecast materially understated the decline. One observation establishes no predictive power."
+}

@@ -1,0 +1,64 @@
+{
+  "experiment": "NFLX Q2 2026 point-in-time earnings forecast",
+  "cutoff": "2026-07-16T20:00:00Z",
+  "target": "return from 2026-07-16 regular close to 2026-07-17 regular close",
+  "model_version": "methodology-v0.2-retrospective",
+  "retrospective_warning": "Designed after the NFLX outcome was known. It is not an independent blind forecast and must not be used as evidence of improvement.",
+  "direction": {
+    "call": "DOWN",
+    "probability_down": 0.632563,
+    "probability_up": 0.367437,
+    "momentum_submodel_probability_down": 0.619514,
+    "recent_reaction_submodel_probability_down": 0.75,
+    "continuous_features": {
+      "20d_sector_underperformance": 0.58451,
+      "60d_market_underperformance": 1.0,
+      "distance_below_sma50": 0.81425,
+      "distance_below_sma200": 0.836056,
+      "5d_market_underperformance": 0.0
+    },
+    "feature_weights": {
+      "20d_sector_underperformance": 0.2,
+      "60d_market_underperformance": 0.3,
+      "distance_below_sma50": 0.2,
+      "distance_below_sma200": 0.2,
+      "5d_market_underperformance": 0.1
+    }
+  },
+  "magnitude": {
+    "options_implied_absolute_move_pct": 8.7,
+    "probability_inside_implied_band": 0.7,
+    "probability_exceeding_implied_band": 0.3,
+    "quantiles_pct": {
+      "q10": -12.8155,
+      "q25": -7.5072,
+      "q50": -2.5661,
+      "q75": 3.9347,
+      "q90": 9.5075
+    },
+    "scenario_probabilities": {
+      "down_more_than_implied": 0.189769,
+      "down_3_to_implied": 0.287816,
+      "between_minus3_and_zero": 0.154978,
+      "between_zero_and_plus3": 0.090022,
+      "up_3_to_implied": 0.167184,
+      "up_more_than_implied": 0.110231
+    },
+    "distribution": "piecewise empirical scenario distribution; no normality assumption"
+  },
+  "fundamental_expectations": {
+    "probability_gaap_eps_beats_0_79": 0.595,
+    "used_for_stock_direction": false,
+    "reason": "The prediction-market contract resolves on EPS, not the share price."
+  },
+  "reaction_path": {
+    "status": "not_issued",
+    "reason": "The cutoff-safe dataset lacks historical after-hours/open/close paths. Inventing a continuation probability would be less accurate than reporting missing data.",
+    "future_outputs": [
+      "probability_after_hours_direction_continues_to_open",
+      "probability_opening_gap_partially_reverses_by_close"
+    ]
+  },
+  "data_quality_score": 0.7625,
+  "model_confidence": "low_untrained"
+}

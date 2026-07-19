@@ -1,0 +1,12 @@
+node_modules
+.next
+.DS_Store
+__pycache__/
+*.pyc
+*.tsbuildinfo
+data/*.db
+data/*.db-*
+.env
+.env.local
+coverage
+*.log
